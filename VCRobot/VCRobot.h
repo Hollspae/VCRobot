@@ -41,5 +41,9 @@ namespace VCRobotLib {
 
 		static  sf::RenderWindow* renderWindow;
 		static void SetRenderWindow(sf::RenderWindow* window);
+
+		bool SetTextures(const std::string& nameFileOn, const std::string& nameFileOff);
+
+		bool visible = false;
 	};
 }
