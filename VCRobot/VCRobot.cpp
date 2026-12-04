@@ -6,14 +6,19 @@ using namespace sf;
 
 
 VCRobotLib::VCRobot::VCRobot(float x, float y, float rotation)
+	: posX(x)
+	, posY(y)
+	, angle(0.0f)
 {
-	float angle = std::fmod(rotation, 360);
-	while (angle >= 360.f) {
-		rotation -= 360.f;
-	};
-	while (angle < 0) {
-		rotation += 360.f;
-	}
+	rotation = std::fmod(rotation, 360.0f);
+	if (rotation < 0.0f)
+		rotation += 360.0f;
+	angle = rotation;
+
+	spriteOn.setPosition(posX, posY);
+	spriteOff.setPosition(posX, posY);
+	spriteOn.setRotation(angle);
+	spriteOff.setRotation(angle);
 }
 
 bool VCRobotLib::VCRobot::SetTextures(const std::string& nameFileOn, const std::string& nameFileOff) {
@@ -26,11 +31,12 @@ bool VCRobotLib::VCRobot::SetTextures(const std::string& nameFileOn, const std::
 	return false;
 }
 
-void VCRobotLib::VCRobot::Draw(bool action)
+void VCRobotLib::VCRobot::MoveForward()
 {
-	if (action) {
-		
-	};
+}
+
+void VCRobotLib::VCRobot::MoveBackward()
+{
 }
 
 void VCRobotLib::VCRobot::Show()

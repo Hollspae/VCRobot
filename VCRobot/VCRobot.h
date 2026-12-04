@@ -1,49 +1,57 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include <string>
 
 namespace VCRobotLib {
 
-	class VCRobot {
-	public:
-		VCRobot(float x, float y, float rotation);
-		~VCRobot();
+    class VCRobot {
+    public:
+        VCRobot(float x, float y, float rotation);
+        virtual ~VCRobot();
 
-		void Draw(bool action);
-		void Show();
-		void Hide();
+        void Draw(bool action);
+        void Show();  
+        void Hide();  
 
-		void MoveForward();
-		void MoveBackward();
+        bool IsVisible() const;
 
-		void SetStepSize(float);
-		void GetStepSize();
+        void MoveForward();
+        void MoveBackward();
 
-		void TurnLeft(float);
-		void TurnRight(float);
-		void Rotate(float);
+        void  SetStepSize(float s);
+        float GetStepSize() const;
 
-		void CleaningOn();
-		void CleaningOff();
-		bool isCleaning = false;
+        void TurnLeft(float angle);   
+        void TurnRight(float angle);  
+        void Rotate(float angle);     
 
-		sf::Vector2f GetPosition() const;
-		float GetRotation() const;
-		bool IsCleanOn() const;
+        void CleaningOn();
+        void CleaningOff();
+        bool IsCleanOn() const;
 
-		bool CanMoveForward() const;
-		bool CanMoveBackward() const;
+        sf::Vector2f GetPosition() const;
+        float GetRotation() const;
 
-		sf::Texture textureOn;
-		sf::Texture textureOff;
+        bool CanMoveForward() const;
+        bool CanMoveBackward() const;
 
-		sf::Sprite spriteOn;
-		sf::Sprite spriteOff;
+        bool SetTextures(const std::string& nameFileOn, const std::string& nameFileOff);
 
-		static  sf::RenderWindow* renderWindow;
-		static void SetRenderWindow(sf::RenderWindow* window);
+        static void SetRenderWindow(sf::RenderWindow* window);
 
-		bool SetTextures(const std::string& nameFileOn, const std::string& nameFileOff);
+    private:
+        bool isCleaning = false;
+        bool visible = false;
+        sf::Vector2f position{ 0.f, 0.f };
+        float rotation = 0.f;  
+        float stepSize = 1.f;
 
-		bool visible = false;
-	};
+        sf::Texture textureOn;
+        sf::Texture textureOff;
+        sf::Sprite  spriteOn;
+        sf::Sprite  spriteOff;
+
+        static sf::RenderWindow* renderWindow;
+        static float NormalizeAngle(float a);
+    };
 }
