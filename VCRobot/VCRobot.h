@@ -2,28 +2,28 @@
 #include <SFML/Graphics.hpp>
 #include <string>
 
-namespace VCRobotLib {
+namespace VCRobot {
 
     class VCRobot {
     public:
         VCRobot(float x, float y, float rotation);
         virtual ~VCRobot();
 
-        void Draw(bool action);
-        void Show();  
-        void Hide();  
+        bool SetTextures(const std::string& fileOn, const std::string& fileOff);
 
-        bool IsVisible() const;
+        void Draw(bool visible);
+        void Show();
+        void Hide();
 
         void MoveForward();
         void MoveBackward();
 
-        void  SetStepSize(float s);
+        void SetStepSize(float step);
         float GetStepSize() const;
 
-        void TurnLeft(float angle);   
-        void TurnRight(float angle);  
-        void Rotate(float angle);     
+        void TurnLeft(float degrees);
+        void TurnRight(float degrees);
+        void Rotate(float angle);
 
         void CleaningOn();
         void CleaningOff();
@@ -35,23 +35,27 @@ namespace VCRobotLib {
         bool CanMoveForward() const;
         bool CanMoveBackward() const;
 
-        bool SetTextures(const std::string& nameFileOn, const std::string& nameFileOff);
+        sf::FloatRect GetBounds() const;
+        sf::FloatRect GetBounds(float x, float y) const;
 
-        static void SetRenderWindow(sf::RenderWindow* window);
-
-    private:
-        bool isCleaning = false;
-        bool visible = false;
-        sf::Vector2f position{ 0.f, 0.f };
-        float rotation = 0.f;  
-        float stepSize = 1.f;
+        static sf::Vector2u GetFieldSize();
 
         sf::Texture textureOn;
         sf::Texture textureOff;
-        sf::Sprite  spriteOn;
-        sf::Sprite  spriteOff;
+
+        sf::Sprite spriteOn;
+        sf::Sprite spriteOff;
 
         static sf::RenderWindow* renderWindow;
-        static float NormalizeAngle(float a);
+        static void SetRenderWindow(sf::RenderWindow* window);
+
+    private:
+        float x;
+        float y;
+        float rotation;
+        float stepSize;
+
+        bool cleaning;
+        bool visible;
     };
 }
